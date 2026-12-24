@@ -1,0 +1,13 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  deb:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install ldid dpkg
+      - run: sh scripts/build.sh public
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IconTint-rootful
+          path: packages/*.deb
